@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b0d14" />
+    <meta
+      name="description"
+      content="A browser falling-sand physics sandbox: paint sand, water, fire, oil, acid and lava and watch them react."
+    />
+    <title>Falling Sand Sandbox</title>
+  </head>
+  <body class="h-full bg-void text-slate-200 antialiased">
+    <div id="app" class="flex h-full w-full flex-col md:flex-row">
+      <aside
+        id="toolbar"
+        class="order-2 flex shrink-0 flex-col gap-4 overflow-y-auto border-slate-800 bg-panel p-3 md:order-1 md:h-full md:w-64 md:border-r"
+      >
+        <header class="hidden md:block">
+          <h1 class="text-lg font-semibold tracking-tight text-slate-100">Falling Sand</h1>
+          <p class="text-xs text-slate-400">Paint materials and let physics do the rest.</p>
+        </header>
+
+        <section>
+          <h2 class="mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500">Elements</h2>
+          <div id="element-list" class="grid grid-cols-4 gap-1.5 md:grid-cols-3"></div>
+        </section>
+
+        <section>
+          <div class="mb-1 flex items-baseline justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-widest text-slate-500">Brush</h2>
+            <span id="brush-value" class="text-xs tabular-nums text-slate-400">6</span>
+          </div>
+          <input
+            id="brush"
+            type="range"
+            min="1"
+            max="24"
+            value="6"
+            class="w-full accent-sky-400"
+            aria-label="Brush size"
+          />
+        </section>
+
+        <section class="grid grid-cols-2 gap-1.5">
+          <button id="pause" class="btn" type="button">Pause</button>
+          <button id="clear" class="btn" type="button">Clear</button>
+          <button id="export" class="btn" type="button">Export</button>
+          <button id="import" class="btn" type="button">Import</button>
+        </section>
+
+        <section class="hidden md:block">
+          <h2 class="mb-1 text-xs font-semibold uppercase tracking-widest text-slate-500">About</h2>
+          <p id="hint" class="text-xs leading-relaxed text-slate-400"></p>
+        </section>
+
+        <footer class="mt-auto hidden text-[11px] leading-relaxed text-slate-500 md:block">
+          <p><kbd class="kbd">Space</kbd> pause · <kbd class="kbd">C</kbd> clear · <kbd class="kbd">[</kbd>/<kbd class="kbd">]</kbd> brush · <kbd class="kbd">F</kbd> stats</p>
+        </footer>
+      </aside>
+
+      <main id="stage" class="relative order-1 min-h-0 flex-1 md:order-2">
+        <canvas id="canvas" class="block h-full w-full touch-none select-none"></canvas>
+        <div
+          id="stats"
+          class="pointer-events-none absolute right-2 top-2 hidden rounded bg-black/60 px-2 py-1 font-mono text-[11px] text-emerald-300"
+        ></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
