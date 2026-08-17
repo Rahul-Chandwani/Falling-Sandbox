@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply rounded border border-slate-700 bg-slate-800/70 px-2 py-1.5 text-xs font-medium text-slate-200
+      transition-colors hover:border-slate-500 hover:bg-slate-700 active:bg-slate-600;
+  }
+
+  .kbd {
+    @apply rounded border border-slate-700 bg-slate-800 px-1 py-0.5 font-mono text-[10px] text-slate-300;
+  }
+
+  .element-btn {
+    @apply flex flex-col items-center gap-1 rounded border border-slate-700/70 bg-slate-800/40 px-1 py-1.5
+      text-[10px] font-medium text-slate-300 transition-all hover:border-slate-500 hover:bg-slate-700/60;
+  }
+
+  .element-btn[aria-pressed='true'] {
+    @apply border-sky-400 bg-sky-500/15 text-sky-100 ring-1 ring-sky-400/60;
+  }
+
+  .element-swatch {
+    @apply h-5 w-5 rounded-sm border border-black/40 shadow-inner;
+  }
+}
